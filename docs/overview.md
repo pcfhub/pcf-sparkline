@@ -34,6 +34,12 @@ to sit in a form section beside the values it summarises.
 - **It asks for no permissions.** The manifest declares no `feature-usage`, so
   installing it produces no consent prompt: the control reaches no Web API, no
   Utility API and no device.
+- **It is not the column's *Line Chart* setting.** Dataverse's [custom column
+  visualizations](https://learn.microsoft.com/power-apps/maker/data-platform/column-visualizations-grids)
+  (preview) draw a small line in each grid cell, from a text column that holds
+  one row's own series as comma-separated numbers on a 0 to 100 scale.
+  Sparkline draws one series from the records a view returns, on a form or in a
+  canvas app, out of columns that already hold the numbers.
 
 ## What it works with
 
