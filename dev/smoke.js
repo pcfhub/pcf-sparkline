@@ -271,6 +271,26 @@ check(
     view.calls().join(' '),
 );
 
+/*
+ * **A canvas app hands an unset whole number over as `0`, never `null`** — the
+ * formula Studio writes for it, and `Blank()` arrives the same way. The clamp
+ * to one row then drew a series of one point.
+ */
+for (const unset of [0, -1]) {
+    const zeroPage = bind({ host: 'canvas', inputs: { pageSize: unset } });
+
+    zeroPage.settle();
+
+    const line = zeroPage.find('.Sparkline-line');
+
+    check(
+        `a page size of ${unset} is unset, as a canvas app hands it over: nothing asked for, the whole series drawn`,
+        zeroPage.calls().filter((call) => call.startsWith('setPageSize')).length === 0
+            && line !== null && points(zeroPage).split(' ').length === points(view).split(' ').length,
+        `${line === null ? 'no line' : `${points(zeroPage).split(' ').length} points`}, calls: ${zeroPage.calls().join(' ')}`,
+    );
+}
+
 const overriding = bind({ inputs: { pageSize: 3 } });
 
 overriding.settle();
